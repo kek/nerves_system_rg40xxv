@@ -223,6 +223,18 @@ The two a fresh machine most often lacks are `wget` and `bc` (on Arch:
 `pacman -S wget bc`). A missing tool stops the build within seconds of
 starting and names itself, so a gap costs a minute, not an hour.
 
+On NixOS, use the flake instead:
+
+```bash
+nix run .#build      # mix deps.get && mix compile
+```
+
+It builds in a sandbox with the conventional filesystem layout Buildroot needs.
+`nix run .` opens a shell in the same environment, and `nix run . -- mix ...`
+runs one command in it. Sources are fetched from Buildroot's mirror first,
+because some upstream archives no longer match their recorded hashes; set
+`BR2_PRIMARY_SITE` to use another.
+
 > [!WARNING]
 > **`mix compile` after a DTS edit ships the *previous* DTB**, with a fresh
 > checksum and a fresh firmware UUID to make it look convincing. This has

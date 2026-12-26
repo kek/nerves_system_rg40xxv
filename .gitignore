@@ -31,3 +31,6 @@ erl_crash.dump
 
 # Work area for tools/dram-falsify.sh (built SPL variants, Docker context)
 /.dram-falsify/
+
+# Mix archives installed by flake.nix
+/.nix-mix/
