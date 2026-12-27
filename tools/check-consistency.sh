@@ -408,6 +408,16 @@ else
     fail "Training at one voltage and running at another is worse than either."
 fi
 
+# U-Boot proper sits between those two and has its own device tree, which pins
+# the same rail. It inherited 1.1 V and dropped the DRAM voltage right before
+# the kernel was loaded, until patches/uboot corrected it. See that patch.
+uboot_mv=$(sed -n 's/^+.*regulator-m[a-z]*-microvolt = <\([0-9]*\)000>;.*/\1/p' patches/uboot/*vdd-dram*.patch 2>/dev/null | sort -u || true)
+if [ -n "$spl_mv" ] && [ "$uboot_mv" = "$spl_mv" ]; then
+    ok "U-Boot proper keeps vdd-dram at ${spl_mv} mV too"
+else
+    fail "U-Boot proper's vdd-dram (${uboot_mv:-not patched}) differs from the SPL's ${spl_mv} mV"
+fi
+
 echo "==> firmware validation"
 
 # Revert protection depends on exactly one variable here, nerves_fw_validated,

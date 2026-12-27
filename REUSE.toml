@@ -93,6 +93,15 @@ precedence = "override"
 SPDX-FileCopyrightText = "Various kernel contributors"
 SPDX-License-Identifier = "GPL-2.0-only"
 
+# U-Boot patches. The file they modify is dual-licensed by its own authors.
+[[annotations]]
+path = [
+ "patches/uboot/**"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "The Linux kernel and U-Boot developers"
+SPDX-License-Identifier = "GPL-2.0-only"
+
 # Buildroot patches, which are ours rather than inherited: they modify
 # Buildroot's own linux.mk, linux/Config.in and mesa3d.mk. Attributed the same
 # way as the Buildroot-derived files above -- copyright to the Buildroot

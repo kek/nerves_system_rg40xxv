@@ -1,0 +1,28 @@
+U-Boot: keep vdd-dram at 1.2 V for LPDDR3
+
+The SPL sets DCDC3 to 1.2 V (CONFIG_AXP_DCDC3_VOLT) and calibrates the DRAM
+there. U-Boot proper then probes its regulators, and this device tree pins
+DCDC3 at the 1.1 V an LPDDR4 board wants, so the rail dropped under DRAM that
+had been calibrated at 1.2 V, just before the kernel was loaded.
+
+Measured on an RG SP over FEL, calibrating at 1.2 V each time and then
+checking 96 MiB six times over: 0 of 10 starts had errors with the rail left
+at 1.2 V, 6 of 10 had errors after dropping it to 1.1 V. On the device it
+showed as kernel images with a different checksum on each load, and as
+restarts and trial boots that hung with a dark screen.
+
+The Linux device tree already overrides the same node.
+
+--- a/dts/upstream/src/arm64/allwinner/sun50i-h700-anbernic-rg35xx-2024.dts
++++ b/dts/upstream/src/arm64/allwinner/sun50i-h700-anbernic-rg35xx-2024.dts
+@@ -271,8 +271,8 @@
+ 
+ 			reg_dcdc3: dcdc3 {
+ 				regulator-always-on;
+-				regulator-min-microvolt = <1100000>;
+-				regulator-max-microvolt = <1100000>;
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
+ 				regulator-name = "vdd-dram";
+ 			};
+ 
